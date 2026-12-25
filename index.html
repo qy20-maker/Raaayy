@@ -298,7 +298,7 @@
   <div class="load-title px-title">
     <span style="color:#f096b0;">&#10047;</span> VOXEL BOUQUET
   </div>
-  <div class="load-msg" id="load-msg">Opening the box…</div>
+  <div class="load-msg" id="load-msg">Opening the boxâŚ</div>
   <div class="load-bar"><div class="load-bar-fill" id="load-fill"></div></div>
 </div>
 
@@ -307,20 +307,20 @@
 
 <!-- Bottom Control Bar -->
 <div id="control-bar">
-  <button class="bar-btn" id="btn-pause" title="Space">⏸ Pause</button>
-  <button class="bar-btn icon-only" id="btn-slower" title="Left arrow">−</button>
-  <span class="bar-speed" id="speed-readout">22°/s</span>
+  <button class="bar-btn" id="btn-pause" title="Space">â¸ Pause</button>
+  <button class="bar-btn icon-only" id="btn-slower" title="Left arrow">â</button>
+  <span class="bar-speed" id="speed-readout">22Â°/s</span>
   <button class="bar-btn icon-only" id="btn-faster" title="Right arrow">+</button>
-  <button class="bar-btn icon-only" id="btn-reverse" title="R">⇄</button>
+  <button class="bar-btn icon-only" id="btn-reverse" title="R">â</button>
   <div class="bar-sep"></div>
-  <button class="bar-btn" id="btn-design" title="D">🎨 Design</button>
+  <button class="bar-btn" id="btn-design" title="D">đ¨ Design</button>
   <button class="bar-btn" id="btn-tag" title="Tab">
     <span class="toggle-pill on" id="tag-pill"></span> Tag
   </button>
-  <button class="bar-btn" id="btn-write" title="Enter">✎ Write</button>
-  <button class="bar-btn" id="btn-closeup" title="C">🔍 Close-up</button>
+  <button class="bar-btn" id="btn-write" title="Enter">â Write</button>
+  <button class="bar-btn" id="btn-closeup" title="C">đ Close-up</button>
   <div class="bar-sep"></div>
-  <button class="bar-btn icon-only" id="btn-full" title="F">⛶</button>
+  <button class="bar-btn icon-only" id="btn-full" title="F">âś</button>
   <button class="bar-btn icon-only" id="btn-help" title="H">?</button>
 </div>
 
@@ -331,13 +331,13 @@
       <div class="panel-title px-title">DESIGN</div>
       <div class="panel-sub" id="panel-status">Pick your flowers, wrapping and bow</div>
     </div>
-    <button class="close-btn" id="panel-close" title="Close (Esc)">✕</button>
+    <button class="close-btn" id="panel-close" title="Close (Esc)">â</button>
   </div>
   <div class="panel-tabs">
-    <button class="tab-btn active" data-tab="Presets"><span>💐</span>Presets</button>
-    <button class="tab-btn" data-tab="Flowers"><span>🌹</span>Flowers</button>
-    <button class="tab-btn" data-tab="Wrapping"><span>🎀</span>Wrapping</button>
-    <button class="tab-btn" data-tab="Bow"><span>🎗️</span>Bow</button>
+    <button class="tab-btn active" data-tab="Presets"><span>đ</span>Presets</button>
+    <button class="tab-btn" data-tab="Flowers"><span>đš</span>Flowers</button>
+    <button class="tab-btn" data-tab="Wrapping"><span>đ</span>Wrapping</button>
+    <button class="tab-btn" data-tab="Bow"><span>đď¸</span>Bow</button>
   </div>
   <div class="panel-body" id="panel-body"></div>
   <div class="panel-footer">
@@ -353,7 +353,7 @@
       <div class="modal-title px-title">WRITE YOUR MESSAGE</div>
       <span id="char-count" style="font-size:12px;color:var(--ui-dim);">0 / 40</span>
     </div>
-    <input type="text" class="msg-input" id="msg-input" maxlength="40" placeholder="Type here…" autocomplete="off" />
+    <input type="text" class="msg-input" id="msg-input" maxlength="40" placeholder="Type hereâŚ" autocomplete="off" />
     <div class="msg-hint">Letters, numbers, spaces and - . , ! ? ' &amp; + &nbsp;&nbsp;&nbsp; <strong>*</strong> makes a heart</div>
     <div class="modal-actions">
       <button class="btn-secondary" id="msg-cancel">Cancel (Esc)</button>
@@ -384,7 +384,7 @@
       <div>
         <div class="help-sec">Rotation</div>
         <div class="help-row"><span class="keycap">Space</span> Pause / play</div>
-        <div class="help-row"><span class="keycap">← →</span> Slower / faster</div>
+        <div class="help-row"><span class="keycap">â â</span> Slower / faster</div>
         <div class="help-row"><span class="keycap">R</span> Reverse direction</div>
         <div class="help-sec">Window</div>
         <div class="help-row"><span class="keycap">S</span> Shadows on / off</div>
@@ -398,7 +398,7 @@
 
 <script>
 // =============================================================================
-//  VOXEL BOUQUET — Web Edition (Three.js)
+//  VOXEL BOUQUET â Web Edition (Three.js)
 //  Faithful port of the Python ModernGL / pygame-ce voxel bouquet
 // =============================================================================
 (() => {
@@ -1539,4 +1539,692 @@
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setClearColor(0x000000, 1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappin
+  renderer.toneMappingExposure = 1.05;
+  renderer.outputEncoding = THREE.sRGBEncoding;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  container.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0x000000);
+
+  const camera = new THREE.PerspectiveCamera(CAMERA_FOV_DEG, window.innerWidth / window.innerHeight, 1, 500);
+
+  // Studio Lighting matching the Python shader
+  const hemiLight = new THREE.HemisphereLight(0xf0e8f0, 0x1a1216, 0.55);
+  scene.add(hemiLight);
+
+  const keyLight = new THREE.DirectionalLight(0xfff5eb, 1.85);
+  keyLight.position.set(-55, 80, 62);
+  keyLight.castShadow = true;
+  keyLight.shadow.mapSize.set(SHADOW_MAP_SIZE, SHADOW_MAP_SIZE);
+  keyLight.shadow.bias = -0.0008;
+  keyLight.shadow.radius = 2.5;
+  scene.add(keyLight);
+
+  const fillLight = new THREE.DirectionalLight(0xdce0ff, 0.55);
+  fillLight.position.set(90, 25, 45);
+  scene.add(fillLight);
+
+  const rimLight = new THREE.DirectionalLight(0xffb8cc, 0.9);
+  rimLight.position.set(20, 45, -100);
+  scene.add(rimLight);
+
+  const brickMat = new THREE.MeshPhysicalMaterial({
+    vertexColors: true,
+    roughness: 0.22,
+    metalness: 0.02,
+    clearcoat: 0.85,
+    clearcoatRoughness: 0.14,
+  });
+
+  const studBaseGeo = buildStudGeometry();
+  const rootGroup = new THREE.Group();
+  scene.add(rootGroup);
+  const bouquetGroup = new THREE.Group();
+  rootGroup.add(bouquetGroup);
+  const tagPivotGroup = new THREE.Group();
+  rootGroup.add(tagPivotGroup);
+
+  let bouquetCenter = new THREE.Vector3(0, 30, 0);
+  let camDistBase = 150;
+  let sceneWidth = 60, sceneHeight = 80;
+  let currentKnot = [0, 20, 12];
+  let tagMeta = { center: [0,0,0], pivot: [0,0,0], size: [10,4], text: TAG_DEFAULT_TEXT };
+
+  function disposeGroup(grp) {
+    while (grp.children.length) {
+      const ch = grp.children[0];
+      if (ch.geometry) ch.geometry.dispose();
+      grp.remove(ch);
+    }
+  }
+
+  function applyMeshToGroup(grp, meshed, castShadow = true) {
+    disposeGroup(grp);
+    const mesh = new THREE.Mesh(meshed.geo, brickMat);
+    mesh.castShadow = castShadow;
+    mesh.receiveShadow = true;
+    grp.add(mesh);
+
+    const count = meshed.studPos.length / 3;
+    if (count > 0) {
+      const instMat = new THREE.MeshPhysicalMaterial({
+        roughness: 0.2,
+        metalness: 0.02,
+        clearcoat: 0.9,
+        clearcoatRoughness: 0.12,
+      });
+      const inst = new THREE.InstancedMesh(studBaseGeo, instMat, count);
+      inst.castShadow = castShadow;
+      inst.receiveShadow = true;
+      const dummy = new THREE.Object3D();
+      const col = new THREE.Color();
+      for (let i = 0; i < count; i++) {
+        dummy.position.set(meshed.studPos[i*3], meshed.studPos[i*3+1], meshed.studPos[i*3+2]);
+        dummy.scale.setScalar(meshed.scale);
+        dummy.updateMatrix();
+        inst.setMatrixAt(i, dummy.matrix);
+        col.setRGB(meshed.studCol[i*3], meshed.studCol[i*3+1], meshed.studCol[i*3+2]);
+        inst.setColorAt(i, col);
+      }
+      inst.instanceMatrix.needsUpdate = true;
+      if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
+      grp.add(inst);
+    }
+  }
+
+  function rebuildTag(text) {
+    const t = buildTagGrid(currentKnot, text);
+    const meshed = meshVoxelGrid(t.grid, t.palette, false, RANDOM_SEED + 1);
+    disposeGroup(tagPivotGroup);
+    const inner = new THREE.Group();
+    applyMeshToGroup(inner, meshed, true);
+    inner.position.set(-t.pivot[0], -t.pivot[1], -t.pivot[2]);
+    tagPivotGroup.add(inner);
+    tagPivotGroup.position.set(
+      t.pivot[0] - bouquetCenter.x,
+      t.pivot[1] - bouquetCenter.y,
+      t.pivot[2] - bouquetCenter.z
+    );
+    tagMeta = {
+      center: [t.center[0] - bouquetCenter.x, t.center[1] - bouquetCenter.y, t.center[2] - bouquetCenter.z],
+      pivot: t.pivot,
+      size: t.size,
+      text: t.text,
+    };
+  }
+
+  function rebuildBouquet(design, onDone) {
+    const { grid, knot, palette } = buildBouquetGrid(design);
+    const meshed = meshVoxelGrid(grid, palette, true, RANDOM_SEED);
+    meshed.geo.computeBoundingBox();
+    const bb = meshed.geo.boundingBox;
+    const cx = (bb.min.x + bb.max.x) / 2;
+    const cy = (bb.min.y + bb.max.y) / 2;
+    const cz = (bb.min.z + bb.max.z) / 2;
+    bouquetCenter.set(cx, cy, cz);
+    const h = Math.max(bb.max.y - bb.min.y, 80);
+    const w = Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z);
+    sceneHeight = h;
+    sceneWidth = w;
+    camDistBase = (h / FILL_FRACTION) / 2 / Math.tan(CAMERA_FOV_DEG * Math.PI / 360);
+
+    const lr = Math.max(w, h) * 0.65;
+    keyLight.shadow.camera.left = -lr;
+    keyLight.shadow.camera.right = lr;
+    keyLight.shadow.camera.top = lr;
+    keyLight.shadow.camera.bottom = -lr;
+    keyLight.shadow.camera.near = 10;
+    keyLight.shadow.camera.far = 280;
+    keyLight.shadow.camera.updateProjectionMatrix();
+
+    applyMeshToGroup(bouquetGroup, meshed, true);
+    bouquetGroup.position.set(-cx, -cy, -cz);
+    currentKnot = knot;
+    rebuildTag(committedText);
+    if (onDone) onDone();
+  }
+
+  // ---------------------------------------------------------------------------
+  //  APP STATE
+  // ---------------------------------------------------------------------------
+  let design = copyDesign(DEFAULT_DESIGN);
+  let committedText = cleanName(TAG_DEFAULT_TEXT);
+  let paused = false;
+  let speed = ROTATION_SPEED_DEG;
+  let direction = 1;
+  let shadowsOn = true;
+  let tagOn = true;
+  let closeup = false;
+  let panelOpen = false;
+  let panelTab = "Presets";
+  let editing = false;
+  let helpOpen = false;
+
+  let yaw = START_YAW_DEG * Math.PI / 180;
+  let pitch = 0;
+  let zoom = 1.0;
+  let focus = new THREE.Vector3(0, 0, 0);
+  let distMul = 1.0;
+  let panelT = 0;
+
+  let tagAnim = { mode: "idle", t0: performance.now() / 1000 };
+  let swing = { t0: performance.now() / 1000, amp: 0 };
+  let lastInput = performance.now() / 1000;
+  let toastTimer = null;
+
+  // UI elements
+  const toastEl = document.getElementById("toast");
+  const controlBar = document.getElementById("control-bar");
+  const designPanel = document.getElementById("design-panel");
+  const panelBody = document.getElementById("panel-body");
+  const panelStatus = document.getElementById("panel-status");
+  const btnPause = document.getElementById("btn-pause");
+  const speedReadout = document.getElementById("speed-readout");
+  const tagPill = document.getElementById("tag-pill");
+  const editorModal = document.getElementById("editor-modal");
+  const msgInput = document.getElementById("msg-input");
+  const charCount = document.getElementById("char-count");
+  const helpModal = document.getElementById("help-modal");
+
+  function showToast(text, dur = 1800) {
+    toastEl.textContent = text;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), dur);
+  }
+
+  function touchActivity() {
+    lastInput = performance.now() / 1000;
+    controlBar.classList.remove("faded");
+  }
+
+  function updateBarUI() {
+    btnPause.textContent = paused ? "âś Play" : "â¸ Pause";
+    speedReadout.textContent = `${Math.round(speed)}Â°/s`;
+    tagPill.classList.toggle("on", tagOn);
+    document.getElementById("btn-design").classList.toggle("active", panelOpen);
+    document.getElementById("btn-closeup").classList.toggle("active", closeup);
+  }
+
+  function scheduleRebuild() {
+    panelStatus.textContent = "Building your bouquetâŚ";
+    panelStatus.classList.add("building");
+    setTimeout(() => {
+      rebuildBouquet(design, () => {
+        panelStatus.textContent = "Pick your flowers, wrapping and bow";
+        panelStatus.classList.remove("building");
+      });
+    }, 16);
+  }
+
+  function setTag(on) {
+    if (on === tagOn) return;
+    tagOn = on;
+    const now = performance.now() / 1000;
+    tagAnim = { mode: on ? "in" : "out", t0: now };
+    if (on) swing = { t0: now, amp: 16 * Math.PI / 180 };
+    else closeup = false;
+    updateBarUI();
+    showToast(on ? "Tag added" : "Tag removed");
+  }
+
+  function openEditor() {
+    editing = true;
+    panelOpen = false;
+    designPanel.classList.remove("open");
+    setTag(true);
+    closeup = true;
+    msgInput.value = committedText === cleanName(TAG_DEFAULT_TEXT) ? "" : committedText;
+    charCount.textContent = `${msgInput.value.length} / ${TAG_MAX_CHARS}`;
+    editorModal.classList.add("open");
+    updateBarUI();
+    setTimeout(() => msgInput.focus(), 50);
+  }
+
+  function closeEditor(apply) {
+    editing = false;
+    editorModal.classList.remove("open");
+    closeup = false;
+    if (apply) {
+      const cleaned = cleanName(msgInput.value);
+      if (cleaned) {
+        committedText = cleaned;
+        rebuildTag(committedText);
+        swing = { t0: performance.now() / 1000, amp: 9 * Math.PI / 180 };
+        showToast("Message updated");
+      }
+    }
+    updateBarUI();
+  }
+
+  function togglePanel(force) {
+    panelOpen = force !== undefined ? force : !panelOpen;
+    designPanel.classList.toggle("open", panelOpen);
+    if (panelOpen) { closeup = false; renderPanel(); }
+    updateBarUI();
+    touchActivity();
+  }
+
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  //  DESIGN PANEL RENDERER
+  // ---------------------------------------------------------------------------
+  function renderPanel() {
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.tab === panelTab);
+    });
+    panelBody.innerHTML = "";
+
+    const addHead = (label, val = "") => {
+      const d = document.createElement("div");
+      d.className = "sec-head";
+      d.innerHTML = `<span class="sec-label">${label}</span><span class="sec-val">${val}</span>`;
+      panelBody.appendChild(d);
+    };
+
+    const addSwatches = (caption, names, colorOf, current, onPick) => {
+      const h = document.createElement("div");
+      h.className = "sec-head";
+      h.innerHTML = `<span class="sec-val" style="color:var(--ui-dim);font-weight:500;">${caption}</span><span class="sec-val">${current}</span>`;
+      panelBody.appendChild(h);
+      const row = document.createElement("div");
+      row.className = "swatch-row";
+      for (const n of names) {
+        const b = document.createElement("button");
+        b.className = "brick-swatch" + (n === current ? " selected" : "") + (n === MIXED ? " mixed" : "");
+        b.title = n;
+        if (n !== MIXED) b.style.background = rgbCss(colorOf(n));
+        b.onclick = () => { onPick(n); renderPanel(); scheduleRebuild(); };
+        row.appendChild(b);
+      }
+      panelBody.appendChild(row);
+    };
+
+    if (panelTab === "Presets") {
+      addHead("Presets", "Tap one to start");
+      const grid = document.createElement("div");
+      grid.className = "grid-2";
+      for (const [name, p] of Object.entries(PRESETS)) {
+        const btn = document.createElement("button");
+        btn.className = "tile" + (designsEqual(design, p) ? " selected" : "");
+        const cols = p.kinds.map(k => {
+          const cn = p.colors[k];
+          const base = FLOWER_COLORS[cn === MIXED ? "Dusty pink" : cn];
+          return colorRamp(base, p.intensity)[2];
+        });
+        const wc = WRAP_COLORS[p.wrap_color] || WRAP_COLORS["Cream"];
+        const bc = BOW_COLORS[p.bow_color] || BOW_COLORS["Rose"];
+        const spans = [...cols, wc, bc].map(c => `<span style="background:${rgbCss(c)}"></span>`).join("");
+        btn.innerHTML = `<div class="preset-swatch">${spans}</div><span>${name}</span>`;
+        btn.onclick = () => {
+          design = copyDesign(p);
+          showToast(name);
+          renderPanel();
+          scheduleRebuild();
+        };
+        grid.appendChild(btn);
+      }
+      panelBody.appendChild(grid);
+    } else if (panelTab === "Flowers") {
+      addHead("Flowers", `${design.kinds.length} chosen`);
+      const grid = document.createElement("div");
+      grid.className = "grid-3";
+      const emoji = { Roses: "đš", Blossoms: "đ¸", Tulips: "đˇ", Daisies: "đź", Lavender: "đ", "Baby's breath": "đ¤" };
+      for (const k of Object.keys(FLOWER_KINDS)) {
+        const sel = design.kinds.includes(k);
+        const btn = document.createElement("button");
+        btn.className = "tile" + (sel ? " selected" : "");
+        const cn = design.colors[k];
+        const col = colorRamp(FLOWER_COLORS[cn === MIXED ? "Dusty pink" : cn], design.intensity)[2];
+        btn.innerHTML = `<div class="tile-dot" style="background:${rgbCss(col)}">${emoji[k]}</div><span>${k}</span>`;
+        btn.onclick = () => {
+          if (sel) {
+            if (design.kinds.length === 1) { showToast("Keep at least one kind of flower"); return; }
+            design.kinds = design.kinds.filter(x => x !== k);
+          } else {
+            design.kinds.push(k);
+          }
+          renderPanel(); scheduleRebuild();
+        };
+        grid.appendChild(btn);
+      }
+      const bb = document.createElement("button");
+      bb.className = "tile" + (design.babys_breath ? " selected" : "");
+      bb.innerHTML = `<div class="tile-dot" style="background:#f4f0e8">${emoji["Baby's breath"]}</div><span>Baby's breath</span>`;
+      bb.onclick = () => { design.babys_breath = !design.babys_breath; renderPanel(); scheduleRebuild(); };
+      grid.appendChild(bb);
+      panelBody.appendChild(grid);
+
+      for (const k of design.kinds) {
+        addSwatches(k, FLOWER_SWATCHES, n => colorRamp(FLOWER_COLORS[n], design.intensity)[2], design.colors[k], n => {
+          design.colors[k] = n;
+        });
+      }
+
+      addHead("Colour Intensity", `${Math.round(design.intensity * 100)}%`);
+      const sw = document.createElement("div");
+      sw.className = "slider-wrap";
+      const inp = document.createElement("input");
+      inp.type = "range"; inp.min = "0"; inp.max = "100"; inp.value = String(Math.round(design.intensity * 100));
+      inp.oninput = () => {
+        design.intensity = Number(inp.value) / 100;
+        sw.previousSibling.querySelector(".sec-val").textContent = `${inp.value}%`;
+      };
+      inp.onchange = () => { renderPanel(); scheduleRebuild(); };
+      sw.appendChild(inp);
+      const sl = document.createElement("div");
+      sl.className = "slider-labels";
+      sl.innerHTML = "<span>Soft</span><span>Vivid</span>";
+      sw.appendChild(sl);
+      panelBody.appendChild(sw);
+
+      addHead("Bouquet Size");
+      const sg = document.createElement("div");
+      sg.className = "grid-4";
+      for (const s of Object.keys(SIZES)) {
+        const btn = document.createElement("button");
+        btn.className = "tile" + (design.size === s ? " selected" : "");
+        btn.innerHTML = `<span>${s}</span>`;
+        btn.onclick = () => { design.size = s; renderPanel(); scheduleRebuild(); };
+        sg.appendChild(btn);
+      }
+      panelBody.appendChild(sg);
+    } else if (panelTab === "Wrapping") {
+      addHead("Wrapping Style");
+      const g1 = document.createElement("div");
+      g1.className = "grid-4";
+      const icons = { None: "đż", Paper: "đ", Cone: "đŚ", Ruffle: "đş" };
+      for (const s of WRAP_STYLES) {
+        const btn = document.createElement("button");
+        btn.className = "tile" + (design.wrap_style === s ? " selected" : "");
+        btn.innerHTML = `<span style="font-size:16px">${icons[s]}</span><span>${s}</span>`;
+        btn.onclick = () => { design.wrap_style = s; renderPanel(); scheduleRebuild(); };
+        g1.appendChild(btn);
+      }
+      panelBody.appendChild(g1);
+
+      const wrapOn = design.wrap_style !== "None";
+      addHead("Texture");
+      const g2 = document.createElement("div");
+      g2.className = "grid-5";
+      for (const t of WRAP_TEXTURES) {
+        const btn = document.createElement("button");
+        btn.className = "tile" + (design.wrap_texture === t && wrapOn ? " selected" : "") + (!wrapOn ? " disabled" : "");
+        btn.style.padding = "9px 2px";
+        btn.innerHTML = `<span>${t}</span>`;
+        btn.onclick = () => { design.wrap_texture = t; renderPanel(); scheduleRebuild(); };
+        g2.appendChild(btn);
+      }
+      panelBody.appendChild(g2);
+
+      if (wrapOn) {
+        addSwatches("Colour", Object.keys(WRAP_COLORS), n => WRAP_COLORS[n], design.wrap_color, n => {
+          design.wrap_color = n;
+        });
+      }
+    } else if (panelTab === "Bow") {
+      addHead("Ribbon & Bow");
+      const g1 = document.createElement("div");
+      g1.className = "grid-4";
+      const icons = { None: "â", Band: "â", Bow: "đ", Grand: "â¨" };
+      for (const s of BOW_STYLES) {
+        const btn = document.createElement("button");
+        btn.className = "tile" + (design.bow_style === s ? " selected" : "");
+        btn.innerHTML = `<span style="font-size:16px">${icons[s]}</span><span>${s}</span>`;
+        btn.onclick = () => { design.bow_style = s; renderPanel(); scheduleRebuild(); };
+        g1.appendChild(btn);
+      }
+      panelBody.appendChild(g1);
+
+      if (design.bow_style !== "None") {
+        addSwatches("Colour", Object.keys(BOW_COLORS), n => BOW_COLORS[n], design.bow_color, n => {
+          design.bow_color = n;
+        });
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------------------
+  //  EVENT LISTENERS
+  // ---------------------------------------------------------------------------
+  document.getElementById("btn-pause").onclick = () => { paused = !paused; updateBarUI(); showToast(paused ? "Paused" : "Playing"); };
+  document.getElementById("btn-slower").onclick = () => { speed = Math.max(0, speed - 4); updateBarUI(); };
+  document.getElementById("btn-faster").onclick = () => { speed = Math.min(180, speed + 4); updateBarUI(); };
+  document.getElementById("btn-reverse").onclick = () => { direction = -direction; showToast("Direction reversed"); };
+  document.getElementById("btn-design").onclick = () => togglePanel();
+  document.getElementById("btn-tag").onclick = () => setTag(!tagOn);
+  document.getElementById("btn-write").onclick = openEditor;
+  document.getElementById("btn-closeup").onclick = () => { if (!tagOn) setTag(true); closeup = !closeup; updateBarUI(); };
+  document.getElementById("btn-full").onclick = toggleFullscreen;
+  document.getElementById("btn-help").onclick = () => { helpOpen = !helpOpen; helpModal.classList.toggle("open", helpOpen); };
+
+  document.getElementById("panel-close").onclick = () => togglePanel(false);
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.onclick = () => { panelTab = btn.dataset.tab; renderPanel(); };
+  });
+  document.getElementById("btn-surprise").onclick = () => {
+    design = randomDesign();
+    showToast("Surprise!");
+    renderPanel();
+    scheduleRebuild();
+  };
+  document.getElementById("btn-reset").onclick = () => {
+    design = copyDesign(DEFAULT_DESIGN);
+    showToast("Back to the original bouquet");
+    renderPanel();
+    scheduleRebuild();
+  };
+
+  msgInput.addEventListener("input", () => {
+    charCount.textContent = `${msgInput.value.length} / ${TAG_MAX_CHARS}`;
+  });
+  document.getElementById("msg-apply").onclick = () => closeEditor(true);
+  document.getElementById("msg-cancel").onclick = () => closeEditor(false);
+  helpModal.onclick = (e) => { if (e.target === helpModal) { helpOpen = false; helpModal.classList.remove("open"); } };
+
+  // Pointer & touch orbit / pinch zoom
+  let dragging = false, lastX = 0, lastY = 0, lastClick = 0, pinchDist = 0;
+  const dom = renderer.domElement;
+
+  dom.addEventListener("pointerdown", (e) => {
+    touchActivity();
+    if (e.button !== 0 && e.pointerType === "mouse") return;
+    const now = performance.now();
+    if (now - lastClick < 320) {
+      zoom = 1.0; pitch = 0; closeup = false; yaw = START_YAW_DEG * Math.PI / 180;
+      updateBarUI();
+    }
+    lastClick = now;
+    dragging = true; lastX = e.clientX; lastY = e.clientY;
+    dom.setPointerCapture?.(e.pointerId);
+  });
+  dom.addEventListener("pointermove", (e) => {
+    touchActivity();
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    lastX = e.clientX; lastY = e.clientY;
+    yaw += dx * 0.008;
+    pitch = Math.max(-30, Math.min(60, pitch + dy * 0.25));
+  });
+  dom.addEventListener("pointerup", () => { dragging = false; });
+  dom.addEventListener("pointercancel", () => { dragging = false; });
+
+  dom.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 2) {
+      dragging = false;
+      pinchDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    }
+  }, { passive: true });
+  dom.addEventListener("touchmove", (e) => {
+    if (e.touches.length === 2) {
+      const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+      if (pinchDist > 0) zoom = Math.max(0.5, Math.min(6.0, zoom * (d / pinchDist)));
+      pinchDist = d;
+    }
+  }, { passive: true });
+
+  dom.addEventListener("wheel", (e) => {
+    touchActivity();
+    e.preventDefault();
+    zoom = Math.max(0.5, Math.min(6.0, zoom * Math.pow(1.1, e.deltaY < 0 ? 1 : -1)));
+  }, { passive: false });
+
+  window.addEventListener("mousemove", touchActivity);
+  window.addEventListener("resize", () => {
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+  });
+
+  window.addEventListener("keydown", (e) => {
+    touchActivity();
+    if (editing) {
+      if (e.key === "Enter") closeEditor(true);
+      else if (e.key === "Escape") closeEditor(false);
+      return;
+    }
+    const k = e.key.toLowerCase();
+    if (helpOpen && (e.key === "Escape" || k === "h")) {
+      helpOpen = false; helpModal.classList.remove("open"); return;
+    }
+    if (panelOpen && e.key === "Escape") { togglePanel(false); return; }
+    if (e.key === "Escape") { closeup = false; updateBarUI(); return; }
+    if (e.key === " ") { e.preventDefault(); paused = !paused; updateBarUI(); showToast(paused ? "Paused" : "Playing"); }
+    else if (e.key === "ArrowRight" || e.key === "+") { speed = Math.min(180, speed + 4); updateBarUI(); }
+    else if (e.key === "ArrowLeft" || e.key === "-") { speed = Math.max(0, speed - 4); updateBarUI(); }
+    else if (k === "r") { direction = -direction; showToast("Direction reversed"); }
+    else if (k === "d") { togglePanel(); }
+    else if (e.key === "Tab") { e.preventDefault(); setTag(!tagOn); }
+    else if (e.key === "Enter") { openEditor(); }
+    else if (k === "c") { if (!tagOn) setTag(true); closeup = !closeup; updateBarUI(); }
+    else if (k === "s") {
+      shadowsOn = !shadowsOn;
+      renderer.shadowMap.enabled = shadowsOn;
+      keyLight.castShadow = shadowsOn;
+      showToast(shadowsOn ? "Shadows on" : "Shadows off");
+    }
+    else if (k === "f") { toggleFullscreen(); }
+    else if (k === "h") { helpOpen = !helpOpen; helpModal.classList.toggle("open", helpOpen); }
+    else if (k === "0") { zoom = 1.0; pitch = 0; closeup = false; yaw = START_YAW_DEG * Math.PI / 180; updateBarUI(); }
+  });
+
+  // ---------------------------------------------------------------------------
+  //  ANIMATION LOOP
+  // ---------------------------------------------------------------------------
+  function easeOutBack(t) {
+    const c1 = 1.70158, c3 = 2.70158;
+    return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+  }
+
+  let tPrev = performance.now() / 1000;
+  function animate() {
+    requestAnimationFrame(animate);
+    const now = performance.now() / 1000;
+    const dt = Math.min(now - tPrev, 0.1);
+    tPrev = now;
+
+    // Auto-fade bottom bar
+    const wantBar = (now - lastInput < UI_HIDE_AFTER) || helpOpen || editing || panelOpen;
+    controlBar.classList.toggle("faded", !wantBar);
+
+    // Tag animation
+    const ta = now - tagAnim.t0;
+    let tagScale = 1.0;
+    if (tagAnim.mode === "in") {
+      const u = Math.min(1, ta / 0.75);
+      tagScale = Math.max(0, easeOutBack(u));
+      if (u >= 1) tagAnim.mode = "idle";
+    } else if (tagAnim.mode === "out") {
+      const u = Math.min(1, ta / 0.38);
+      tagScale = Math.pow(1 - u, 2);
+      if (u >= 1) tagAnim.mode = "hidden";
+    } else if (tagAnim.mode === "hidden") {
+      tagScale = 0;
+    }
+    tagPivotGroup.visible = tagScale > 0.002;
+    if (tagPivotGroup.visible) {
+      const swT = now - swing.t0;
+      const ang = swing.amp * Math.exp(-2.2 * swT) * Math.sin(7.0 * swT);
+      const ang2 = swing.amp * 0.45 * Math.exp(-2.0 * swT) * Math.sin(5.3 * swT + 0.8);
+      tagPivotGroup.scale.setScalar(tagScale);
+      tagPivotGroup.rotation.set(ang2, 0, ang);
+    }
+
+    // Rotation & camera focus
+    let goalFocus = new THREE.Vector3(0, 0, 0);
+    let goalDist = 1.0;
+    if (closeup && tagOn) {
+      const goalYaw = -12 * Math.PI / 180;
+      const d = Math.atan2(Math.sin(goalYaw - yaw), Math.cos(goalYaw - yaw));
+      yaw += d * Math.min(1, dt * 3.0);
+      const [tw, th] = tagMeta.size;
+      const tc = new THREE.Vector3(tagMeta.center[0], tagMeta.center[1], tagMeta.center[2]);
+      tc.applyAxisAngle(new THREE.Vector3(0, 1, 0), yaw);
+      goalFocus.copy(tc);
+      goalDist = Math.max(0.14, Math.min(0.45, 0.14 * Math.max(tw / 12, th / 4)));
+    } else {
+      if (!paused && !dragging) yaw += (speed * Math.PI / 180) * direction * dt;
+    }
+
+    rootGroup.rotation.y = yaw;
+    const a = Math.min(1, dt * 3.5);
+    focus.lerp(goalFocus, a);
+    distMul += (goalDist - distMul) * a;
+
+    // Horizontal shift when Design panel is open (desktop)
+    const isNarrow = window.innerWidth < 760;
+    panelT += (((panelOpen && !isNarrow) ? 1 : 0) - panelT) * Math.min(1, dt * 9);
+    const shiftPx = panelT * 185;
+    camera.setViewOffset(
+      window.innerWidth, window.innerHeight,
+      shiftPx, 0,
+      window.innerWidth, window.innerHeight
+    );
+
+    // Keep whole bouquet framed on any aspect ratio
+    const aspect = window.innerWidth / Math.max(1, window.innerHeight);
+    const fit = Math.max(1.0, (sceneWidth / FILL_FRACTION_W) / aspect / (sceneHeight / FILL_FRACTION));
+    const dist = camDistBase * fit * distMul / zoom;
+    const el = (CAMERA_ELEVATION_DEG + pitch) * Math.PI / 180;
+    camera.position.set(focus.x, focus.y + dist * Math.sin(el), focus.z + dist * Math.cos(el));
+    camera.lookAt(focus);
+
+    renderer.render(scene, camera);
+  }
+
+  // ---------------------------------------------------------------------------
+  //  INITIALIZE
+  // ---------------------------------------------------------------------------
+  window.addEventListener("load", () => {
+    const loadMsg = document.getElementById("load-msg");
+    const loadFill = document.getElementById("load-fill");
+    loadMsg.textContent = "Assembling the bricksâŚ";
+    loadFill.style.width = "55%";
+
+    setTimeout(() => {
+      rebuildBouquet(design, () => {
+        loadMsg.textContent = "Wrapping it upâŚ";
+        loadFill.style.width = "100%";
+        renderPanel();
+        updateBarUI();
+        setTimeout(() => {
+          document.getElementById("loading-overlay").classList.add("hidden");
+          showToast("Press Enter to write your own message", 3500);
+        }, 250);
+        animate();
+      });
+    }, 60);
+  });
+})();
+</script>
+</body>
+</html>
